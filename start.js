@@ -242,3 +242,18 @@
 // console.log(arr)
 
 
+
+
+
+
+const fruits = ["olma", "anor", "uzum"];
+console.log(fruits.toString());
+// "olma,anor,uzum"
+
+
+
+const a = ["olma", "anor"];
+const b = ["anor", "uzum"];
+
+console.log(a.concat(b));
+// ["olma", "anor", "anor", "uzum"]
