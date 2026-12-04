@@ -1,16 +1,654 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid Glass Foundations UI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-light: #e4ebf5;
+      --bg-dark: #253447;
+      --glass-surface: rgba(235, 243, 252, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      /* Orqa fondagi geometrik yorug'lik va soya effekti */
+      background-color: #6b7c93;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.92) 0%, rgba(226, 234, 245, 0.65) 35%, transparent 65%),
+        radial-gradient(circle at 85% 85%, rgba(210, 224, 240, 0.7) 0%, transparent 50%),
+        repeating-linear-gradient(
+          -35deg,
+          rgba(255, 255, 255, 0.14) 0px,
+          rgba(255, 255, 255, 0.14) 45px,
+          rgba(18, 28, 42, 0.22) 45px,
+          rgba(18, 28, 42, 0.22) 90px
+        ),
+        repeating-linear-gradient(
+          35deg,
+          rgba(255, 255, 255, 0.12) 0px,
+          rgba(255, 255, 255, 0.12) 45px,
+          rgba(15, 23, 36, 0.28) 45px,
+          rgba(15, 23, 36, 0.28) 90px
+        ),
+        linear-gradient(135deg, #d7e1ec 0%, #3a4b61 55%, #1d2939 100%);
+    }
+
+    /* Asosiy shisha panel */
+    .glass-board {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      padding: 36px 40px 34px;
+      border-radius: 32px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.48) 0%,
+        rgba(220, 232, 245, 0.25) 50%,
+        rgba(180, 198, 220, 0.22) 100%
+      );
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 30px 60px -12px rgba(14, 22, 34, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Burchaklardagi kichik vint/halqa bezaklari */
+    .corner-ring {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+    }
+    .corner-ring.tl { top: 18px; left: 20px; border-color: rgba(100, 116, 139, 0.35); }
+    .corner-ring.tr { top: 18px; right: 20px; }
+    .corner-ring.bl { bottom: 18px; left: 20px; }
+    .corner-ring.br { bottom: 18px; right: 20px; }
+
+    /* Yuqori sarlavha qismi */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill-dark {
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.78);
+      background: rgba(30, 41, 59, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+    }
+
+    .pill-icon-btn {
+      width: 38px;
+      height: 28px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      background: rgba(51, 65, 85, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+    }
+
+    /* Sub-header */
+    .sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sub-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sub-title span {
+      font-weight: 400;
+      color: rgba(55, 65, 81, 0.55);
+      margin-left: 6px;
+      font-size: 13px;
+    }
+
+    .size-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.75);
+      letter-spacing: 0.04em;
+    }
+
+    /* Asosiy kataklar va o'ng panel */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 165px;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    /* Liquid Glass Kubiklar */
+    .liquid-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 26px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .liquid-tile:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    /* Ichki shisha qirrasi va yaltirashi */
+    .liquid-tile::before {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    /* 1-kubik: Issiq shaftoli-pushti-moviy */
+    .tile-1 {
+      background: linear-gradient(135deg, rgba(251, 191, 118, 0.72) 0%, rgba(244, 114, 182, 0.65) 55%, rgba(165, 180, 252, 0.65) 100%);
+      box-shadow:
+        0 18px 28px -8px rgba(244, 114, 182, 0.45),
+        inset 0 4px 10px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 14px rgba(234, 88, 12, 0.35);
+    }
+
+    /* 2-kubik: Binafsha-ko'k-firuza */
+    .tile-2 {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.75) 0%, rgba(59, 130, 246, 0.72) 55%, rgba(56, 189, 248, 0.78) 100%);
+      box-shadow:
+        0 18px 28px -8px rgba(56, 189, 248, 0.5),
+        inset 0 4px 10px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    /* 3-kubik: Shaffof sof shisha */
+    .tile-3 {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, rgba(203, 213, 225, 0.14) 100%);
+      box-shadow:
+        0 18px 28px -8px rgba(15, 23, 42, 0.22),
+        inset 0 4px 12px rgba(255, 255, 255, 0.92),
+        inset -4px -6px 14px rgba(255, 255, 255, 0.45),
+        inset 4px 6px 14px rgba(71, 85, 105, 0.25);
+    }
+
+    /* 4-kubik: Yumshoq havorang-binafsha */
+    .tile-4 {
+      background: linear-gradient(135deg, rgba(165, 180, 252, 0.62) 0%, rgba(129, 140, 248, 0.65) 50%, rgba(103, 232, 249, 0.75) 100%);
+      box-shadow:
+        0 20px 30px -6px rgba(56, 189, 248, 0.52),
+        inset 0 4px 10px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 14px rgba(6, 182, 212, 0.35);
+    }
+
+    /* 5-kubik: Oltinsimon-qahrabo shisha */
+    .tile-5 {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.58) 0%, rgba(180, 140, 110, 0.35) 55%, rgba(226, 232, 240, 0.28) 100%);
+      box-shadow:
+        0 20px 30px -6px rgba(217, 119, 6, 0.35),
+        inset 0 4px 10px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 14px rgba(120, 53, 15, 0.28);
+    }
+
+    /* 6-kubik: Zumrad-firuza chuqur shisha */
+    .tile-6 {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.45) 0%, rgba(20, 184, 166, 0.58) 55%, rgba(103, 232, 249, 0.68) 100%);
+      box-shadow:
+        0 20px 30px -6px rgba(20, 184, 166, 0.48),
+        inset 0 4px 12px rgba(255, 255, 255, 0.88),
+        inset 0 -6px 14px rgba(13, 148, 136, 0.42);
+    }
+
+    /* O'ng tarafdagi boshqaruv paneli */
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .glass-btn {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      text-align: left;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(226, 232, 240, 0.45) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .glass-btn:hover {
+      background: rgba(255, 255, 255, 0.78);
+    }
+
+    /* Slider kartochkasi */
+    .slider-card {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(51, 65, 85, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 8px;
+    }
+
+    .slider-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      overflow: hidden;
+      padding: 1px;
+    }
+
+    .slider-fill {
+      width: 68%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5eead4, #67e8f9);
+    }
+
+    /* Surface 01 bo'limi */
+    .surface-section {
+      margin-bottom: 24px;
+    }
+
+    .surface-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .surface-header h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .surface-header span {
+      font-size: 12px;
+      color: rgba(55, 65, 81, 0.65);
+    }
+
+    .surface-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-pill {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 242, 250, 0.52) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 6px 14px rgba(15, 23, 42, 0.08),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95);
+    }
+
+    .chip-pill.wide {
+      padding: 0 22px;
+      background: linear-gradient(180deg, rgba(236, 254, 255, 0.85) 0%, rgba(207, 250, 254, 0.65) 100%);
+    }
+
+    .chip-pill.mint {
+      background: linear-gradient(180deg, rgba(204, 251, 241, 0.85) 0%, rgba(153, 246, 228, 0.65) 100%);
+    }
+
+    .chip-pill.shadow-pill {
+      padding: 0 22px;
+      background: rgba(148, 163, 184, 0.28);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .chip-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .dual-sub {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Radius Style bo'limi */
+    .radius-section h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .radius-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Poker chip ko'rinishidagi tugmalar */
+    .poker-chip {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      box-shadow:
+        0 10px 20px rgba(15, 23, 42, 0.25),
+        inset 0 2px 4px rgba(255, 255, 255, 0.65),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .poker-chip:hover {
+      transform: translateY(-3px);
+    }
+
+    .poker-chip::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .chip-blue {
+      background:
+        repeating-conic-gradient(from 0deg, rgba(255,255,255,0.85) 0deg 18deg, transparent 18deg 60deg),
+        radial-gradient(circle, #3b82f6 55%, #1d4ed8 100%);
+    }
+
+    .chip-green {
+      background:
+        repeating-conic-gradient(from 15deg, rgba(255,255,255,0.85) 0deg 18deg, transparent 18deg 60deg),
+        radial-gradient(circle, #34d399 55%, #059669 100%);
+    }
+
+    .chip-orange {
+      background:
+        repeating-conic-gradient(from 30deg, rgba(255,255,255,0.85) 0deg 18deg, transparent 18deg 60deg),
+        radial-gradient(circle, #fb923c 55%, #d97706 100%);
+    }
+
+    .chip-purple {
+      background:
+        repeating-conic-gradient(from 10deg, rgba(255,255,255,0.85) 0deg 18deg, transparent 18deg 60deg),
+        radial-gradient(circle, #a78bfa 55%, #6d28d9 100%);
+    }
+
+    /* O'ng tomondagi 3 ta oq/shisha badge */
+    .radius-badge {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(226, 232, 240, 0.68) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 10px 20px rgba(15, 23, 42, 0.16),
+        inset 0 2px 4px rgba(255, 255, 255, 1);
+      cursor: pointer;
+    }
+
+    .badge-hex {
+      border-radius: 22px;
+      clip-path: polygon(25% 5%, 75% 5%, 98% 50%, 75% 95%, 25% 95%, 2% 50%);
+    }
+
+    .badge-squircle {
+      border-radius: 20px;
+    }
+
+    .badge-icon svg {
+      width: 28px;
+      height: 28px;
+      fill: #334155;
+    }
+
+    @media (max-width: 680px) {
+      .glass-board {
+        padding: 24px 20px;
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .controls-stack {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="ekran">
-       <div class="login">Login page</div>
-       <button>Enter</button>
+
+  <main class="glass-board">
+    <!-- Burchak halqalari -->
+    <span class="corner-ring tl"></span>
+    <span class="corner-ring tr"></span>
+    <span class="corner-ring bl"></span>
+    <span class="corner-ring br"></span>
+
+    <!-- Yuqori qism -->
+    <header class="header">
+      <h1>Liquid Glass Foundations</h1>
+      <div class="header-actions">
+        <button class="pill-dark">Glassmorphism</button>
+        <button class="pill-icon-btn" aria-label="Next">✦</button>
+      </div>
+    </header>
+
+    <!-- Sub-header -->
+    <div class="sub-header">
+      <div class="sub-title">liquid glass <span>Artboard</span></div>
+      <div class="size-label">SIZE</div>
     </div>
-    
+
+    <!-- Kubiklar va o'ng tugmalar -->
+    <section class="main-grid">
+      <div class="tiles-grid">
+        <div class="liquid-tile tile-1"></div>
+        <div class="liquid-tile tile-2"></div>
+        <div class="liquid-tile tile-3"></div>
+        <div class="liquid-tile tile-4"></div>
+        <div class="liquid-tile tile-5"></div>
+        <div class="liquid-tile tile-6"></div>
+      </div>
+
+      <aside class="controls-stack">
+        <button class="glass-btn">Blurer Recipes</button>
+        <button class="glass-btn">Corner Radii Levels</button>
+
+        <div class="slider-card">
+          <div class="slider-labels">
+            <span>Refraction</span>
+            <span>68%</span>
+          </div>
+          <div class="slider-track">
+            <div class="slider-fill"></div>
+          </div>
+        </div>
+
+        <button class="glass-btn">Highlight 12%</button>
+      </aside>
+    </section>
+
+    <!-- Surface 01 bo'limi -->
+    <section class="surface-section">
+      <div class="surface-header">
+        <h2>Surface 01</h2>
+        <span>Tokens</span>
+      </div>
+
+      <div class="surface-row">
+        <div class="chip-item">
+          <div class="chip-pill wide">Glass blur 24</div>
+          <span class="chip-sub">4</span>
+        </div>
+
+        <div class="chip-item">
+          <div class="chip-pill mint">4</div>
+          <span class="chip-sub">8</span>
+        </div>
+
+        <div class="chip-item">
+          <div class="chip-pill">12</div>
+          <span class="chip-sub">12</span>
+        </div>
+
+        <div class="chip-item">
+          <div class="chip-pill">16</div>
+          <span class="chip-sub">12</span>
+        </div>
+
+        <div class="chip-item">
+          <div class="chip-pill">2%</div>
+          <span class="chip-sub">16</span>
+        </div>
+
+        <div class="chip-item">
+          <div class="chip-pill">32</div>
+          <span class="chip-sub">24</span>
+        </div>
+
+        <div class="chip-item">
+          <div class="chip-pill shadow-pill">Shadow soft</div>
+          <div class="dual-sub">
+            <span>10</span>
+            <span>32</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Radius Style bo'limi -->
+    <section class="radius-section">
+      <h2>Radius Style</h2>
+
+      <div class="radius-row">
+        <div class="poker-chip chip-blue">16</div>
+        <div class="poker-chip chip-green">10</div>
+        <div class="poker-chip chip-orange">20</div>
+        <div class="poker-chip chip-purple">24</div>
+
+        <div class="radius-badge badge-hex">7</div>
+        <div class="radius-badge badge-squircle">24</div>
+        <div class="radius-badge badge-squircle badge-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 8 12 8 12s8-6.75 8-12c0-4.42-3.58-8-8-8zm0 11.5c-1.93 0-3.5-1.57-3.5-3.5S10.07 6.5 12 6.5s3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5zm0-5.2c-.94 0-1.7.76-1.7 1.7s.76 1.7 1.7 1.7 1.7-.76 1.7-1.7-.76-1.7-1.7-1.7z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
 </body>
 </html>

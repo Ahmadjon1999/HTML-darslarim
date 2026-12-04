@@ -1,0 +1,299 @@
+*{
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    background-color: #ffffff;
+    background-image: linear-gradient(
+        180deg,
+        #4a9ad390 -30.33%,
+        rgba(74, 153, 211, 0) 33%
+    );
+    background-repeat: no-repeat;
+    background-size: 100% 750px;
+}
+
+
+.container{
+    max-width: 1450px;
+    margin: 0 auto;
+    padding-top: 20px;
+}
+
+.header-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-height: max-content;
+}
+
+.header-list{
+    display: flex;
+    font-size: 20px;
+    margin-right: 50px;
+    gap:30px;
+   
+}
+
+.header-link{
+    color: black;
+    font-family: sans-serif;
+}
+
+.header-link:hover{
+    color: #4A99D3;
+}
+
+/* -------------------------------------------------------------------------------------------- */
+
+.hero-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+
+.hero-box{
+    max-width: 636px;
+    height: 264px;
+    margin-left: 109px;
+
+
+
+
+}
+
+.hero-title{
+    font-family: "Times New Roman", serif;
+    font-weight: 400px;
+    font-style: normal;
+    font-size: 50px;
+    line-height: 70px;
+    letter-spacing: 2%;
+    color: rgba(33, 32, 32, 0.9);
+}
+
+.red-span{
+    color: rgba(251, 79, 79, 0.877);
+}
+
+
+.hero-text{
+    font-family: Objective;
+    font-weight: 400px;
+    font-size: 20px;
+    line-height: 36px;
+    letter-spacing: 0%;
+}
+
+.markets{
+    display: flex;
+    gap:10px;
+    margin-top: 30px;
+    
+}
+
+.images{
+    background-color: #4A99D3;
+    width: 135.35952758789062px;
+    height: 32.058837890625px;
+    padding: 5px;
+    font-size: 25px;
+    border-radius: 5%;
+    
+
+
+}
+
+
+/* -----------------------------------------------section */
+
+.cards-section {
+    max-width: 1287px;
+    margin: 0 auto;
+}
+
+.card-title {
+    max-width: 350px;
+    margin-bottom: 50px;
+}
+
+.card-title h1 {
+    font-family: Objective, sans-serif;
+    font-weight: 500px;
+    font-size: 36px;
+    line-height: 46px;
+}
+
+.cards-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 0;
+    list-style: none;
+}
+
+.cards-items {
+    height: 525px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(12, 178, 244, 0.227);
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.cards-items > img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+.card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-text h1,
+.card-text p {
+    margin: 0;
+}
+
+.card-text p {
+    width: 100%;
+    line-height: 22px;
+}
+
+.card-text a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    margin-top: 50px;
+    margin-left: 16px;
+    text-decoration: none;
+    color: #4A99D3;
+    font-size: 20px;
+}
+
+.card-text a img {
+    width: 22px;
+    height: auto;
+    display: block;
+  
+}
+
+/* -------------------------------------------------------------------------- */
+
+
+.info-container{
+    max-width: 1440px;
+    height: 476px;
+    background-color: rgba(74, 153, 211, 0.1);
+;
+
+
+}
+
+.info-list {
+  display: flex;
+  justify-content: center; /* 3 ta itemni markazga oladi */
+  align-items: center;     /* vertikal markazlaydi */
+  gap: 55px;               /* itemlar orasidagi masofa */
+  list-style: none;
+  padding: 0;
+  margin: 180px auto;
+}
+
+.info-item{
+    width: 224px;
+    height: 141px;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.info-item img{
+    width: 60px;
+    height: 60px;
+    margin: auto;
+
+}
+
+
+.info-item h1{
+    font-size: 18px;
+    margin: auto;
+}
+
+.info-item p{
+    font-size: 16px;
+    text-align: center;
+}
+
+.info-title{
+    width: 200px;
+    height: 27px;
+    margin: 50px auto;
+}
+
+
+
+/* --------------------------------------------------------------------------- */
+
+.banner{
+    display: flex;
+    width: 1075px;
+    height: 557px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.text{
+    text-align: center;
+
+}
+
+.girl-box {
+  position: relative;
+  width: 557px;
+  height: 519px;
+}
+
+.quti {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 557px;
+  height: 400px;
+  background-color: rgba(74, 153, 211, 0.1);
+  z-index: 1;
+}
+
+.girl-box img {
+  position: relative;
+  z-index: 2;
+  width: 399px;
+  height: 519px;
+  margin-left: 50px;
+}
+
+
+.matn{
+    width: 418;
+    height: 245;
+    margin-top: 204px;
+    margin-left: 277px;
+}
+
+
+.belgi{
+    margin-top: 111150px;
+}
+
+.matn h1{
+    margin-top: 50px;
+}

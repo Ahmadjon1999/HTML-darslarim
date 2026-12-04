@@ -31,3 +31,32 @@
 #
 # for k, v in talaba.items():
 #     print(f"{k}:{v}")
+
+
+
+
+
+#
+# a = 20
+#
+# if a > 0:
+#     a += 1
+#
+# print(a)
+
+
+
+a = 1
+b = 2
+c = 3
+
+def sum(x , y, z):
+    return x * y * z
+
+
+w = sum(a, b, c)
+
+r = sum(12, 13, 14)
+
+print(w)
+print(r)
