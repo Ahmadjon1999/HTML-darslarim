@@ -260,15 +260,26 @@
 
 
 
-const fruits = ["olma", "anor", "uzum", "nok"];
+// const fruits = ["olma", "anor", "uzum", "nok"];
 
-const removed = fruits.splice(1, 2);
+// const removed = fruits.splice(1, 2);
 
-console.log(removed); // ["anor", "uzum"]
-console.log(fruits);  // ["olma", "nok"]
+// console.log(removed); // ["anor", "uzum"]
+// console.log(fruits);  // ["olma", "nok"]
 
 
-const nested = ["olma", ["anor", "uzum"], "nok"];
+// const nested = ["olma", ["anor", "uzum"], "nok"];
 
-console.log(nested.flat());
-// ["olma", "anor", "uzum", "nok"]
+// console.log(nested.flat(Infinity));
+// // ["olma", "anor", "uzum", "nok"]
+
+
+
+
+const fruits = ["olma", "anor", "uzum", "anor"];
+
+// console.log(fruits.indexOf("anor"));  // 1
+// console.log(fruits.indexOf("nok"));   // -1 (topilmadi)
+
+console.log(fruits.indexOf("anor"));      // 1 (birinchisi)
+console.log(fruits.lastIndexOf("anor"));
