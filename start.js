@@ -246,14 +246,29 @@
 
 
 
-const fruits = ["olma", "anor", "uzum"];
-console.log(fruits.toString());
-// "olma,anor,uzum"
+// const fruits = ["olma", "anor", "uzum"];
+// console.log(fruits.toString());
+// // "olma,anor,uzum"
 
 
 
-const a = ["olma", "anor"];
-const b = ["anor", "uzum"];
+// const a = ["olma", "anor"];
+// const b = ["anor", "uzum"];
 
-console.log(a.concat(b));
-// ["olma", "anor", "anor", "uzum"]
+// console.log(a.concat(b));
+// // ["olma", "anor", "anor", "uzum"]
+
+
+
+const fruits = ["olma", "anor", "uzum", "nok"];
+
+const removed = fruits.splice(1, 2);
+
+console.log(removed); // ["anor", "uzum"]
+console.log(fruits);  // ["olma", "nok"]
+
+
+const nested = ["olma", ["anor", "uzum"], "nok"];
+
+console.log(nested.flat());
+// ["olma", "anor", "uzum", "nok"]
